@@ -57,7 +57,7 @@ async function buildCssAsset(inputPath) {
 	const outputPath = inputPath.replace(/\.css$/, '.min.css');
 	const css = fs.readFileSync(inputPath, 'utf8');
 
-	const result = await postcss([cssnano({ preset: 'default' })]).process(css, {
+	const result = await postcss([cssnano()]).process(css, {
 		from: inputPath,
 		to: outputPath,
 		map: { inline: false },
